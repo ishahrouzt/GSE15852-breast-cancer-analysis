@@ -1,0 +1,128 @@
+
+> cat("==============================================================\n")
+==============================================================
+
+> cat("BREAST CANCER TRANSCRIPTOMIC ANALYSIS (GSE15852) - SUMMARY\n")
+BREAST CANCER TRANSCRIPTOMIC ANALYSIS (GSE15852) - SUMMARY
+
+> cat("==============================================================\n\n")
+==============================================================
+
+
+> cat("Dataset: GSE15852 (NCBI GEO)\n")
+Dataset: GSE15852 (NCBI GEO)
+
+> cat("Platform: Affymetrix Human Genome U133A Array (GPL96)\n")
+Platform: Affymetrix Human Genome U133A Array (GPL96)
+
+> cat("Samples: 86 paired samples (43 Tumor vs. 43 Adjacent Normal)\n")
+Samples: 86 paired samples (43 Tumor vs. 43 Adjacent Normal)
+
+> cat("Preprocessing: MAS 5.0 (from GEO) + log2 transformation\n")
+Preprocessing: MAS 5.0 (from GEO) + log2 transformation
+
+> cat("Statistical Model: Paired limma (~ patient + groups), BH FDR\n")
+Statistical Model: Paired limma (~ patient + groups), BH FDR
+
+> cat("Significance Threshold: adj.P.Val < 0.01 & |log2FC| > 1.5\n\n")
+Significance Threshold: adj.P.Val < 0.01 & |log2FC| > 1.5
+
+
+> cat("--- DEG COUNTS ---\n")
+--- DEG COUNTS ---
+
+> cat("Total analyzed probes:", nrow(results_paired), "\n")
+Total analyzed probes: 22283 
+
+> cat("Significant probes:", nrow(sig_all), "\n")
+Significant probes: 150 
+
+> cat("Upregulated probes:", sum(sig_all$logFC > 1.5), "\n")
+Upregulated probes: 39 
+
+> cat("Downregulated probes:", sum(sig_all$logFC < -1.5), "\n\n")
+Downregulated probes: 111 
+
+
+> cat("--- TOP KEY BIOMARKERS (MOST SIGNIFICANT PROBE PER GENE) ---\n")
+--- TOP KEY BIOMARKERS (MOST SIGNIFICANT PROBE PER GENE) ---
+
+> print(key_df_unique, row.names = TRUE)
+            Gene_Symbol     logFC  AveExpr         t      P.Value    adj.P.Val
+219140_s_at        RBP4 -4.108275 8.900630 -13.09622 2.234522e-17 1.945580e-13
+205478_at       PPP1R1A -3.214679 8.250249 -12.18930 3.137576e-16 8.511884e-13
+201839_s_at       EPCAM  2.392164 9.884264  11.46637 2.780220e-15 2.805965e-12
+266_s_at           CD24  3.962594 8.992507  11.10765 8.416105e-15 5.068542e-12
+201650_at         KRT19  4.742411 8.232095  11.05944 9.779248e-15 5.734500e-12
+
+> cat("\n")
+
+
+> if (exists("gost_custom") && !is.null(gost_custom$result)) {
++   cat("--- ENRICHED KEGG PATHWAYS (CUSTOM GPL96 BACKGROUND) ---\n")
++   print(gost_cu .... [TRUNCATED] 
+--- ENRICHED KEGG PATHWAYS (CUSTOM GPL96 BACKGROUND) ---
+                       term_name      p_value intersection_size
+          PPAR signaling pathway 4.089077e-11                12
+          AMPK signaling pathway 4.206888e-04                 8
+ Adipocytokine signaling pathway 2.349756e-03                 6
+                                                            intersection
+ ADIPOQ,ANGPTL4,SORBS1,LPL,FABP4,PLIN1,PCK1,PPARG,CD36,ACADL,ACSL1,FABP5
+                           ADIPOQ,LEP,ACACB,PCK1,PPARG,CD36,PPP2R1B,IGF1
+                                        ADIPOQ,LEP,ACACB,PCK1,CD36,ACSL1
+
+
+> cat("--- R SESSION INFO ---\n")
+--- R SESSION INFO ---
+
+> print(sessionInfo())
+R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 28000)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8  LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8 LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: Asia/Tehran
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] gprofiler2_0.2.4       EnhancedVolcano_1.30.0 ggrepel_0.9.8          ggplot2_4.0.5         
+[5] limma_3.68.5           GEOquery_2.80.1        Biobase_2.72.0         BiocGenerics_0.58.1   
+[9] generics_0.1.4        
+
+loaded via a namespace (and not attached):
+ [1] SummarizedExperiment_1.42.0 gtable_0.3.6                httr2_1.3.0                
+ [4] htmlwidgets_1.6.4           lattice_0.22-9              tzdb_0.5.0                 
+ [7] bitops_1.1-0                vctrs_0.7.3                 tools_4.6.1                
+[10] stats4_4.6.1                curl_8.0.0                  tibble_3.3.1               
+[13] R.oo_1.27.1                 pkgconfig_2.0.3             Matrix_1.7-5               
+[16] data.table_1.18.6.1         rentrez_1.2.4               RColorBrewer_1.1-3         
+[19] S7_0.2.2                    S4Vectors_0.50.1            lifecycle_1.0.5            
+[22] compiler_4.6.1              farver_2.1.2                textshaping_1.0.5          
+[25] statmod_1.5.2               Seqinfo_1.2.0               htmltools_0.5.9            
+[28] RCurl_1.98-1.20             plotly_4.12.1               pillar_1.11.1              
+[31] tidyr_1.3.2                 R.utils_2.13.0              DelayedArray_0.38.2        
+[34] abind_1.4-8                 tidyselect_1.2.1            digest_0.6.39              
+[37] dplyr_1.2.1                 purrr_1.2.2                 labeling_0.4.3             
+[40] fastmap_1.2.0               grid_4.6.1                  cli_3.6.6                  
+[43] SparseArray_1.12.2          magrittr_2.0.5              S4Arrays_1.12.0            
+[46] dichromat_2.0-1             XML_3.99-0.24               readr_2.2.0                
+[49] withr_3.0.3                 scales_1.4.0                XVector_0.52.0             
+[52] httr_1.4.8                  matrixStats_1.5.0           otel_0.2.0                 
+[55] ragg_1.5.2                  R.methodsS3_1.8.2           hms_1.1.4                  
+[58] GenomicRanges_1.64.0        IRanges_2.46.0              viridisLite_0.4.3          
+[61] rlang_1.3.0                 Rcpp_1.1.2                  glue_1.8.1                 
+[64] BiocManager_1.30.27         xml2_1.6.0                  rstudioapi_0.19.0          
+[67] jsonlite_2.0.0              R6_2.6.1                    systemfonts_1.3.2          
+[70] MatrixGenerics_1.24.0      
+
+> sink()
