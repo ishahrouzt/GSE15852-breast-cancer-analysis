@@ -3,8 +3,8 @@
 #          Dysregulated Signaling Pathways in Breast Cancer (Paired Analysis)
 # Dataset: GSE15852 (NCBI GEO) | Platform: Affymetrix HG-U133A (GPL96)
 # Preprocessing Note: GEO Series Matrix provides MAS5.0 Signal intensities;
-#          log2 transformation is applied here for variance stabilization
-#          (note: this is NOT equivalent to RMA normalization from raw .CEL files).
+#          log2 transformation is applied here to reduce skewness and improve
+#          distributional properties (NOT equivalent to RMA from raw .CEL files).
 # Samples: 86 Paired Clinical Samples (43 Tumor vs. 43 Adjacent Normal Tissues)
 # ==============================================================================
 
@@ -113,18 +113,20 @@ ggsave("Volcano_Plot_GSE15852_Paired.png", plot = volcano_plot, width = 10, heig
 # ------------------------------------------------------------------------------
 # 4. Separate KEGG Pathway Enrichment (Up-regulated, Down-regulated, & Combined)
 # ------------------------------------------------------------------------------
-clean_genes <- function(df) {
-  raw <- df$Gene_Symbol[!is.na(df$Gene_Symbol) & df$Gene_Symbol != ""]
-  unique(trimws(unlist(strsplit(as.character(raw), "///"))))
+clean_genes <- function(gene_vec) {
+  genes <- unlist(strsplit(as.character(gene_vec), "///"))
+  genes <- trimws(genes)
+  genes <- genes[!is.na(genes) & genes != "" & genes != "---"]
+  unique(genes)
 }
 
 sig_up   <- subset(results_paired, adj.P.Val < 0.01 & logFC > 1.5)
 sig_down <- subset(results_paired, adj.P.Val < 0.01 & logFC < -1.5)
 sig_all  <- subset(results_paired, adj.P.Val < 0.01 & abs(logFC) > 1.5)
 
-genes_up   <- clean_genes(sig_up)
-genes_down <- clean_genes(sig_down)
-genes_all  <- clean_genes(sig_all)
+genes_up   <- clean_genes(sig_up$Gene_Symbol)
+genes_down <- clean_genes(sig_down$Gene_Symbol)
+genes_all  <- clean_genes(sig_all$Gene_Symbol)
 
 cat(sprintf("Significant probes | All: %d | Up: %d | Down: %d\n",
             nrow(sig_all), nrow(sig_up), nrow(sig_down)))
