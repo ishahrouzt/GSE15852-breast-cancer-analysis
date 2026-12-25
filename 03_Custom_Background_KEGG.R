@@ -1,6 +1,11 @@
+# Define platform-specific background universe (GPL96)
+raw_bg <- fdata$"Gene Symbol"[!is.na(fdata$"Gene Symbol") & fdata$"Gene Symbol" != "" & fdata$"Gene Symbol" != "---"]
+background_genes <- unique(trimws(unlist(strsplit(as.character(raw_bg), "///"))))
+background_genes <- background_genes[background_genes != "" & background_genes != "---"]
+
 # 1. Extract intersection genes with evcodes = TRUE
 gost_custom <- gost(
-  query = genes,
+  query = genes_all,
   organism = "hsapiens",
   sources = "KEGG",
   correction_method = "g_SCS",
