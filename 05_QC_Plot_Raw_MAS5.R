@@ -1,5 +1,4 @@
- C
-raw_expr <- exprs(eset)
+ raw_expr <- exprs(eset)
 
 
 fig_dir <- "GitHub_LinkedIn_Results/02_Figures"
