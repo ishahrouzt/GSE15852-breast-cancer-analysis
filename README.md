@@ -122,16 +122,18 @@ Cross-Cohort Validation: Future work should validate findings in independent RNA
 
 6. Repository Files
 
-Analysis Scripts (Run in Order)
-Note: The paired analysis is the primary statistical workflow and is used for the main results reported in this README. The initial unpaired analysis is retained for comparison.
+Analysis Scripts (Run in Order in a Shared R Session)
+Note: The paired analysis is the primary statistical workflow and is used for the main results reported in this README. The initial unpaired analysis is retained for comparison. Scripts `02`–`05` reuse objects created in memory by earlier steps (`eset`, `fdata`, `results_paired`, `genes_all`), so they should be sourced sequentially within the same R session.
 
-* `01_Unpaired_Analysis.R` — Initial unpaired analysis for baseline comparison.
-* `02_Paired_limma_and_KEGG.R` — Paired `limma` modeling, Volcano plot, and direction-stratified KEGG enrichment.
-* `03_Custom_Background_KEGG.R` — KEGG enrichment using platform-specific `GPL96` custom background and gene intersection checks.
-* `04_Export_Results_and_Summary.R` — Exports organized tables, figures, and `Project_Results_Summary.txt` (`sessionInfo()`).
-* `05_QC_Plot_Raw_MAS5.R` — Generates quality control boxplot and histogram of processed MAS 5.0 intensities.
+`01_Unpaired_Analysis.R` — Initial unpaired analysis for baseline comparison.
+`02_Paired_limma_and_KEGG.R` — Paired `limma` modeling, Volcano plot, and direction-stratified KEGG enrichment.
+`03_Custom_Background_KEGG.R` — KEGG enrichment using platform-specific `GPL96` custom background (combined and direction-stratified).
+`04_Export_Results_and_Summary.R` — Exports organized tables, figures, and `Project_Results_Summary.txt` (`sessionInfo()`).
+`05_QC_Plot_Raw_MAS5.R` — Generates quality control boxplot and histogram of processed MAS 5.0 intensities.
 
 Output Tables, Figures & Summary
+For convenience and direct preview on GitHub, final output files are stored in the repository root. When re-running the scripts locally, outputs are written to `GitHub_LinkedIn_Results/` (`01_Tables/`, `02_Figures/`, and `03_Summary/`).
+
 `GSE15852_All_Probes_Paired_limma.csv` — Full results (22,283 probes).
 `GSE15852_Significant_DEGs_150_Probes.csv` — Filtered DEGs (`adj.P.Val < 0.01`, `|log2FC| > 1.5`).
 `Key_Biomarkers_Summary.csv` — Summary metrics for focal biomarkers.
@@ -149,4 +151,10 @@ Output Tables, Figures & Summary
    Bioconductor: `if (!require("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install(c("GEOquery", "Biobase", "limma", "EnhancedVolcano"))`
    CRAN: `install.packages(c("gprofiler2", "ggplot2"))`
    Exact package versions used in this analysis are recorded in `Project_Results_Summary.txt` via `sessionInfo()`.
-3. Run the scripts sequentially (`01` through `05`) to reproduce all tables, figures, and summary outputs.
+3. Open R/RStudio in the repository root and run the scripts sequentially within the same R session:
+   ```r
+   source("01_Unpaired_Analysis.R")
+   source("02_Paired_limma_and_KEGG.R")
+   source("03_Custom_Background_KEGG.R")
+   source("04_Export_Results_and_Summary.R")
+   source("05_QC_Plot_Raw_MAS5.R")
